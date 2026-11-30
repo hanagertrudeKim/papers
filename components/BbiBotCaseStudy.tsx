@@ -1,7 +1,7 @@
 import ProjectGallery from './ProjectGallery';
 
-export default function BbiBotCaseStudy() {
-  return <details className="engineering-notes bbi-case-study" id="koin-bbi-bot">
+export default function BbiBotCaseStudy({ open = false }: { open?: boolean }) {
+  return <details className="engineering-notes bbi-case-study" id="koin-bbi-bot" open={open}>
     <summary>Building Bbi-bot</summary>
     <div className="notes-content">
       <section className="bbi-story-section">

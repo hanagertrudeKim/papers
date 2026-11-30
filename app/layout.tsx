@@ -9,6 +9,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://papers-eight.vercel.app'),
   title: "Hana Kim — Software Engineer",
   description:
     "Software engineer and Gordon College CS student building healthcare tools, research software, and maintainable web products. Seeking SWE internships.",
