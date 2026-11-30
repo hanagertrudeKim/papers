@@ -11,11 +11,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Hana Kim — Software Engineer",
   description:
-    "Software engineer and Gordon College CS student building offline healthcare tools, research software, and maintainable web products. Seeking SWE internships.",
+    "Software engineer and Gordon College CS student building healthcare tools, research software, and maintainable web products. Seeking SWE internships.",
   openGraph: {
     title: "Hana Kim — Software Engineer",
     description:
-      "Selected work in offline healthcare, medical imaging, and shared front-end systems.",
+      "Selected work in healthcare software, medical imaging, and shared front-end systems.",
     type: "website",
   },
 };
