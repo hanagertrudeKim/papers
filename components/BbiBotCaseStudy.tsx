@@ -8,7 +8,7 @@ export default function BbiBotCaseStudy() {
         <p>While leading front-end work at BCSD Lab, I wanted our team to know when KOIN was failing before students had to tell us. Pages could return a 500 error, fail an API request, or slow down during server-side rendering without giving us enough visibility into what had happened.</p>
       </section>
       <section className="bbi-story-section">
-        <p>I built Bbi-bot to bring production errors into our #front_end Slack channel. Alongside Sentry monitoring, this gave us a place to see slow requests, homepage downtime, and runtime exceptions with the release that was running when they occurred.</p>
+        <p>I built Bbi-bot to bring production errors into our #front_end Slack channel. When an error occurred, our code called the Slack API so Bbi-bot could post it along with the release that was running, giving us one place to see slow requests, homepage downtime, and runtime exceptions.</p>
       </section>
       <section className="bbi-story-section bbi-story-columns">
         <div>
@@ -33,7 +33,7 @@ export default function BbiBotCaseStudy() {
       <section className="bbi-story-section">
         <p>After those changes, we received approximately <strong>40% fewer Critical alerts</strong>. That made the channel less noisy while keeping release context available for investigation. I came away thinking less about how many failures a bot could report and more about what a teammate should be able to do when one arrived.</p>
       </section>
-      <ProjectGallery images={[{src: '/portfolio-images/bbi-bot-latency-alerts.png', alt: 'Two Sentry Slack notifications for critical server p95 latency, each with a time-series graph.', label: 'Sentry notifications in Slack', width: 1376, height: 768}]} title="Bbi-bot monitoring evidence" kind="desktop" caption="Two of the Critical latency notifications that appeared in Slack." />
+      <ProjectGallery images={[{src: '/portfolio-images/bbi-bot-latency-alerts.png', alt: 'Two Slack notifications for critical server p95 latency, each with a time-series graph.', label: 'Critical latency alerts in Slack', width: 1376, height: 768}]} title="Bbi-bot monitoring evidence" kind="desktop" caption="Two of the Critical latency notifications that appeared in Slack." />
     </div>
   </details>;
 }

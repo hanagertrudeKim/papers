@@ -15,11 +15,11 @@ export type PortfolioProject = {
 // Metrics follow the résumé; deployment geography follows Hana's clarification.
 export const projects: PortfolioProject[] = [
   {
-    id: 'maternal-care', title: 'Maternal Care EHR', shortDescription: 'Prenatal records, available offline',
-    technologies: ['Swift', 'SwiftUI', 'Core Data', 'Parse', 'Offline storage'],
-    intro: 'I co-built and operated an EHR across eight regions in the Dominican Republic for two years, supporting 4,500+ patient records and 6,400+ clinic visits for Global Care’s $140K KOICA-funded project. I also independently designed, built, and launched a prenatal care app tracking 350 expectant mothers.',
+    id: 'maternal-care', title: 'Maternal EHR', shortDescription: 'Patient records for clinics in the Dominican Republic',
+    technologies: ['Swift', 'SwiftUI', 'Core Data', 'Parse'],
+    intro: 'As co-founder, I built Maternal EHR from scratch and operated it for two years across eight regions in the Dominican Republic, reaching 4,500+ patients and 6,500+ clinic visits through a $140K KOICA-funded clinic project. I owned the iOS app end to end, the data model, and the physician dashboards, and ran the server together with my co-founder. I also independently designed, built, and launched a prenatal care app for 351 expectant mothers.',
     problem: 'Patients returned weeks after a visit, often without medical documentation. Staff had to reconstruct their history from memory, including previous blood-pressure readings. Unreliable connectivity and limited time between patients made recording and retrieving that information harder.',
-    insights: 'Observing clinic days changed where I started the redesign. Each appointment needed to become part of a continuing patient history, and staff needed to reach that history offline. Feedback also showed how closely the forms needed to follow the information staff used during a visit.',
+    insights: 'Observing clinic days changed where I started the redesign. Each appointment needed to become part of a continuing patient history, and staff needed to reach that history quickly at every visit. Feedback also showed how closely the forms needed to follow the information staff used during a visit.',
     solution: ['In the shared EHR, I organized waiting lists by patient status to streamline patient flow, using Swift and SwiftUI with Core Data for local storage and a Parse backend for synchronization. In the prenatal care app, I built a dedicated monthly maternal-care management tab and simplified checklists around blood pressure, gestational age, and risk flags.', 'I also built physician dashboards that identified diabetes as the leading prenatal risk in the data. Those findings informed diabetes-prevention seminars and requests for additional medication funding, connecting the records collected during clinic visits to care-planning decisions.'],
     fieldGallery: { images: [{ src: '/portfolio-images/ehr-field-demo-v1.png', alt: 'A discussion around a phone during clinic work, with peripheral faces redacted.', label: 'A conversation during clinic work', width: 1448, height: 1086 }], caption: 'The clinic setting that shaped the EHR. Peripheral faces and identifying details are redacted.' },
     images: [
@@ -29,6 +29,11 @@ export const projects: PortfolioProject[] = [
       { src: '/portfolio-images/ehr-analytics-v2.png', alt: 'Aggregate clinical trends and diagnosis and medication frequency charts.', label: 'Clinical analytics', width: 1206, height: 2622 },
     ],
     galleryKind: 'mobile', galleryCaption: 'Patient lists, monthly prenatal care, medical history, and analytics. Patient identities and visit dates are redacted; clinical values remain visible. Dashboard totals reflect the captured view, rather than the full two-year operating totals.',
+    notes: [
+      { kind: 'paragraph', text: 'My scope: I owned the iOS app end to end, the data model, and the physician dashboards. My co-founder and I ran the Parse server together.' },
+      { kind: 'paragraph', text: 'The data model was built around one continuing patient history. Each visit type is its own class tied to a patient, and shared reference tables keep diagnoses, medications, and clinic stock consistent across regions. Counts are from the production Parse dashboards.' },
+      { kind: 'code', language: 'text', code: 'iOS app (Swift / SwiftUI)\n   │  Core Data (on-device store)\n   ▼\nParse backend ── sync\n\nPatient (4,500+)\n ├── ClinicVisit        6,500+   general consultations\n ├── AcupunctureVisit     300+\n └── DentalAppointment\n\nReference data\n ├── DiseaseCode          320+   standardized diagnoses\n ├── MedicationType       140+\n └── MedInventory         330+   clinic stock linked to prescriptions\n\nPrenatal app (separate database)\n Patient (351) ── MonthlyVisit 790+   blood pressure, heart rate,\n                                      diabetes screening, gestational age', caption: 'Simplified data model of the main EHR and the prenatal app.' },
+    ],
     takeaway: 'Two years of operation made continuity part of the design: records had to remain useful at the next appointment, and aggregate findings had to help physicians plan care. Field feedback shaped both the clinical workflow and the prenatal care app.', links: [],
   },
   {
@@ -36,15 +41,15 @@ export const projects: PortfolioProject[] = [
     technologies: ['Python', 'PyQt6', 'pydicom', 'PyInstaller', 'GitHub Actions', 'Electron prototype'],
     intro: 'At Seoul National University Hospital’s LAMIS lab, I turned an existing Python DICOM de-identification script into a desktop workflow for researchers. My résumé reports approximately 33% less preparation time.',
     problem: 'Researchers needed to select local imaging folders, run the processing script, and export research metadata without managing a Python environment. My first Electron implementation ran into dependency problems; a Flask-based approach then hit upload limits, including a 413 error for a compressed DICOM folder.',
-    insights: 'After several days and four rollbacks, I wrote down the failed assumptions. The data was large, processing needed local file access, and the researcher might not have Python installed. Those constraints mattered more than my familiarity with the web stack. Later, an M2 executable-format error showed that a successful build did not establish compatibility.',
-    solution: ['I switched to PyQt, keeping the interface and processing in the Python ecosystem. I adapted subject-ID fields and per-series CSV exports, checking the mapped values. The CSV retained patient IDs and dates and required separate handling.', 'I packaged the app with PyInstaller and automated version-tag builds and release uploads with GitHub Actions. My deployment notes end with the M2 architecture mismatch still needing work.'],
+    insights: 'After several days and four rollbacks, I wrote down the failed assumptions. The data was large, processing needed local file access, and the researcher might not have Python installed. Those constraints mattered more than my familiarity with the web stack. Later, an M2 executable-format error showed that a successful build did not guarantee the app would run on every machine.',
+    solution: ['I switched to PyQt, keeping the interface and processing in the Python ecosystem. I adapted subject-ID fields and per-series CSV exports, checking the mapped values. The CSV retained patient IDs and dates and required separate handling.', 'I packaged the app with PyInstaller and automated version-tag builds and release uploads with GitHub Actions. When the Mac executable failed on Apple Silicon with an executable-format error, I added a separate macOS arm64 runner so every release ships a native Apple Silicon build.'],
     images: [
       { src: '/portfolio-images/dicom-app.png', alt: 'DICOM desktop application with identifiers and filesystem paths redacted.', label: 'Desktop processing interface', width: 1541, height: 1021 },
       { src: '/portfolio-images/dicom-docs.png', alt: 'DICOM application installation and workflow documentation.', label: 'User documentation', width: 1044, height: 749 },
       { src: '/portfolio-images/dicom-build-workflow.png', alt: 'Archived GitHub Actions run showing release creation and two completed build jobs.', label: 'Archived build workflow', width: 1674, height: 1112 },
       { src: '/portfolio-images/dicom-release-assets.png', alt: 'Archived DICOM release with Mac and Windows package assets.', label: 'Archived release assets', width: 1656, height: 1106 },
     ],
-    galleryKind: 'desktop', galleryCaption: 'Application, documentation, and archived build and release screenshots from my 2023 working notes. The application screenshot is redacted. Build success does not establish runtime compatibility on every architecture.',
+    galleryKind: 'desktop', galleryCaption: 'Application, documentation, and archived build and release screenshots from my 2023 working notes. The application screenshot is redacted.',
     notes: dicomStory,
     takeaway: 'I learned to pause and revisit an architecture when the constraints did not fit. Installation, data handling, and execution on someone else’s computer were all part of the product.',
     links: [
