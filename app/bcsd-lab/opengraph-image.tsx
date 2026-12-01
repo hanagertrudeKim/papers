@@ -27,7 +27,7 @@ export default function Image() {
             <div style={{ display: 'flex', fontSize: 22, color: '#64748b', marginTop: 4 }}>Software Engineer (Front-end) · Hana Kim</div>
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 60, fontWeight: 700, letterSpacing: -1, marginTop: 44 }}>Front-end for 5 production platforms</div>
+        <div style={{ display: 'flex', fontSize: 60, fontWeight: 700, letterSpacing: -1, marginTop: 44 }}>Front-end engineering across 5 platforms</div>
         <div style={{ display: 'flex', marginTop: 40 }}>
           {stats.map(([value, label], i) => (
             <div key={label} style={{ display: 'flex', flexDirection: 'column', paddingLeft: i === 0 ? 0 : 40, marginLeft: i === 0 ? 0 : 40, borderLeft: i === 0 ? 'none' : '1px solid #e2e8f0' }}>
