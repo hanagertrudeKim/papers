@@ -36,7 +36,7 @@ const platforms: { name: string; who: string; url?: string; prs: number; highlig
       { repo: 'KOIN_ADMIN_V2', n: 11, what: 'Reusable upload component' },
     ],
   },
-  { name: 'JJBAKSA (쩝쩝박사)', who: 'BCSD Lab web app', prs: 24, highlights: [] },
+  { name: 'JJBAKSA (쩝쩝박사)', who: 'Campus community web app for students', prs: 24, highlights: [] },
   { name: 'BCSD Lab website', who: 'The club’s public homepage', prs: 2, highlights: [] },
 ];
 
